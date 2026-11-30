@@ -56,6 +56,17 @@ def _add(con, entries, platform: str, tier: str) -> int:
     return len(rows)
 
 
+def seed_scope(tiers: list[str], pages_per_division: int) -> str:
+    return ",".join(tiers) + f"|pages={pages_per_division}"
+
+
+def last_seed_finished(con, platform: str, tiers: list[str], pages_per_division: int = 0) -> int:
+    """When a seed covering exactly these tiers and pages last completed (s epoch), or 0."""
+    row = con.execute("SELECT finished_at FROM seed_runs WHERE platform=? AND scope=?",
+                      (platform, seed_scope(tiers, pages_per_division))).fetchone()
+    return row[0] if row else 0
+
+
 def seed_players(client: RiotClient, con, platform: str, tiers: list[str],
                  pages_per_division: int = 0) -> int:
     """pages_per_division=0 fetches every page (the whole ladder)."""
@@ -80,6 +91,9 @@ def seed_players(client: RiotClient, con, platform: str, tiers: list[str],
                 if page % 50 == 0:
                     log.info("%s %s %s: %d pages so far", platform, tier, div, page)
         log.info("%s %s: seeded", platform, tier)
+    # Recorded only after every tier finished, so an interrupted seed is redone on restart.
+    con.execute("INSERT OR REPLACE INTO seed_runs VALUES (?,?,?)",
+                (platform, seed_scope(tiers, pages_per_division), int(time.time())))
     con.commit()
     return n
 
@@ -210,7 +224,12 @@ def main():
     client = RiotClient()
     con = connect(args.db)
     tiers = parse_tiers(args.tiers)
-    seeded_at = 0.0
+    # A restart (reboot, crash) within a day of the last completed seed skips the
+    # ladder download, which takes hours for the full Diamond/Emerald ladders.
+    seeded_at = last_seed_finished(con, args.platform, tiers, args.pages_per_division)
+    if not args.skip_seed and time.time() - seeded_at <= 86400:
+        log.info("%s: ladder seeded %.1f h ago; skipping until it is a day old",
+                 args.platform, (time.time() - seeded_at) / 3600)
     total = 0
     while True:
         # Ladders change, so a long --loop run re-seeds once a day.

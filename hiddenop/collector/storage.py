@@ -79,6 +79,14 @@ CREATE TABLE IF NOT EXISTS mastery_todo (
     platform TEXT NOT NULL,
     added_at INTEGER NOT NULL
 );
+-- One row per fully completed ladder seed, so a restart within a day can skip
+-- re-downloading the ladder. An interrupted seed writes no row, so it is redone.
+CREATE TABLE IF NOT EXISTS seed_runs (
+    platform TEXT NOT NULL,
+    scope TEXT NOT NULL,          -- tiers and page limit the seed covered
+    finished_at INTEGER NOT NULL, -- s epoch
+    PRIMARY KEY (platform, scope)
+);
 CREATE INDEX IF NOT EXISTS ix_part_champ_role ON participants(champion, role);
 CREATE INDEX IF NOT EXISTS ix_part_puuid ON participants(puuid);  -- games-per-player cap
 """

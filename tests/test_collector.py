@@ -155,3 +155,25 @@ def test_seed_does_not_hold_write_lock_between_pages(tmp_path):
 
     con = connect(db)
     assert collect.seed_players(Other(), con, "na1", ["MASTER", "EMERALD"]) == 9
+
+
+def test_seed_records_completion_only_when_finished(tmp_path):
+    con = connect(tmp_path / "t.db")
+    tiers = ["MASTER", "EMERALD"]
+    assert collect.last_seed_finished(con, "na1", tiers) == 0
+    collect.seed_players(FakeLadder(), con, "na1", tiers)
+    assert collect.last_seed_finished(con, "na1", tiers) > 0
+    # A different tier set or page limit, or another region, is not covered by that seed.
+    assert collect.last_seed_finished(con, "na1", ["MASTER"]) == 0
+    assert collect.last_seed_finished(con, "na1", tiers, 5) == 0
+    assert collect.last_seed_finished(con, "kr", tiers) == 0
+
+    class Crashes(FakeLadder):
+        def league_entries(self, platform, tier, div, page):
+            raise RuntimeError("simulated crash mid-seed")
+    try:
+        collect.seed_players(Crashes(), con, "euw1", tiers)
+    except RuntimeError:
+        pass
+    assert collect.last_seed_finished(con, "euw1", tiers) == 0
+
