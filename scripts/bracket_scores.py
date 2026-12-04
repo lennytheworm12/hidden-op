@@ -12,6 +12,10 @@ Per bracket (MASTER+, DIAMOND, EMERALD) it reports:
                             the shrunk winrate with a 90% interval. Primary column.
   adj_wr / adj_lo           same model with the playrate term on, strength read at
                             the role's typical playrate (the v1 "adj_wr").
+  pool_wr / pool_lo / pool_hi  one model over all brackets (hiddenop/pooled.py): the
+                            pick's strength is shared and each bracket deviates a little.
+                            Best held-out fit in scripts/backtest_brackets.py; candidates
+                            are ranked by pool_lo.
   eb_wr                     plain beta-binomial empirical Bayes within the role, as
                             a cross-check that needs no archetype pooling.
 Counts going into the model are divided by a per-cell design effect
@@ -31,6 +35,7 @@ import pandas as pd  # noqa: E402
 from hiddenop.aggregate import add_playrate  # noqa: E402
 from hiddenop.archetypes import load_archetypes  # noqa: E402
 from hiddenop.model import Priors, fit  # noqa: E402
+from hiddenop.pooled import fit_pooled  # noqa: E402
 
 BRACKET = {"CHALLENGER": "MASTER+", "GRANDMASTER": "MASTER+", "MASTER": "MASTER+"}
 
@@ -122,14 +127,20 @@ def main():
     arch = load_archetypes()
     res = pd.concat([score_bracket(g, cell[cell.bracket == b], arch).assign(bracket=b)
                      for b, g in d.groupby("bracket")], ignore_index=True)
+    res = res.merge(cell[["bracket", "champion", "role", "deff"]].rename(columns={"deff": "_deff"}),
+                    on=["bracket", "champion", "role"])
+    pooled = fit_pooled(res.assign(games=res.games / res._deff, wins=res.raw_wr * res.games / res._deff), arch)
+    st = [pooled.strength(c, r, b) for c, r, b in zip(res.champion, res.role, res.bracket)]
+    res["pool_wr"], res["pool_lo"], res["pool_hi"] = ([x[k] for x in st] for k in ("wr", "lo", "hi"))
+    res = res.drop(columns="_deff")
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     res.to_csv(args.out, index=False)
 
     pd.set_option("display.width", 200)
     cols = ["champion", "role", "games", "players", "top_share", "pickrate",
-            "raw_wr", "eb_wr", "shr_wr", "shr_lo", "adj_wr"]
+            "raw_wr", "shr_wr", "pool_wr", "pool_lo"]
     for b, g in res.groupby("bracket"):
-        hits = g[(g.pickrate < args.max_pickrate) & (g.shr_lo > 0.5)].sort_values("shr_lo", ascending=False)
+        hits = g[(g.pickrate < args.max_pickrate) & (g.pool_lo > 0.5)].sort_values("pool_lo", ascending=False)
         print(f"\n== {b}: {len(hits)} picks under {args.max_pickrate:.0%} pickrate with 90% interval above 50%")
         print(hits[cols].head(20).round(4).to_string(index=False))
     print(f"\nFull table -> {args.out}")
