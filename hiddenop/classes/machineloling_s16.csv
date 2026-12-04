@@ -1,0 +1,165 @@
+# Per-role champion classes from Machine LoLing, "The Definitive Season 16 Champion Class Encyclopedia"
+# (https://machineloling.com/2026/04/13/the-definitive-season-16-champion-class-encyclopedia/),
+# Diamond+, patches 16.1-16.4. Names converted to Match-v5 championName ids. Top: they only
+# published two classes (Duelist, Anti-Ranged Tank); other top laners are unclassed.
+role,class,champion
+UTILITY,Warden,Braum
+UTILITY,Warden,Taric
+UTILITY,Warden,Alistar
+UTILITY,Warden,Rell
+UTILITY,Warden,Rakan
+UTILITY,Warden,Leona
+UTILITY,Playmaker,Nautilus
+UTILITY,Playmaker,Blitzcrank
+UTILITY,Playmaker,Pyke
+UTILITY,Playmaker,TahmKench
+UTILITY,Playmaker,Thresh
+UTILITY,Playmaker,Maokai
+UTILITY,Playmaker,Poppy
+UTILITY,Playmaker,Pantheon
+UTILITY,Playmaker,Elise
+UTILITY,Mage,Morgana
+UTILITY,Mage,Brand
+UTILITY,Mage,Neeko
+UTILITY,Mage,Swain
+UTILITY,Mage,Zyra
+UTILITY,Mage,Mel
+UTILITY,Mage,Xerath
+UTILITY,Mage,Lux
+UTILITY,Mage,Velkoz
+UTILITY,Cat,Yuumi
+UTILITY,Enchanter,Senna
+UTILITY,Enchanter,Seraphine
+UTILITY,Enchanter,Karma
+UTILITY,Enchanter,Bard
+UTILITY,Enchanter,Zilean
+UTILITY,Enchanter,Lulu
+UTILITY,Enchanter,Nami
+UTILITY,Enchanter,Janna
+UTILITY,Enchanter,Sona
+UTILITY,Enchanter,Milio
+UTILITY,Enchanter,Soraka
+BOTTOM,Poke,Ziggs
+BOTTOM,Poke,Ezreal
+BOTTOM,Poke,Jhin
+BOTTOM,LR_Immobile,MissFortune
+BOTTOM,LR_Immobile,Ashe
+BOTTOM,LR_Immobile,Varus
+BOTTOM,LR_Immobile,Draven
+BOTTOM,LR_Immobile,KogMaw
+BOTTOM,LR_Immobile,Jinx
+BOTTOM,LR_Immobile,Caitlyn
+BOTTOM,LR_Immobile,Aphelios
+BOTTOM,SR_Mobile,Twitch
+BOTTOM,SR_Mobile,Samira
+BOTTOM,SR_Mobile,Kaisa
+BOTTOM,SR_Mobile,Vayne
+BOTTOM,SR_Mobile,Zeri
+BOTTOM,SR_Mobile,Lucian
+BOTTOM,SR_Mobile,Tristana
+BOTTOM,Anti-Melee,Nilah
+BOTTOM,Anti-Melee,Xayah
+BOTTOM,Anti-Melee,Yunara
+BOTTOM,Anti-Melee,Corki
+BOTTOM,Anti-Melee,Sivir
+BOTTOM,Anti-Melee,Smolder
+BOTTOM,Anti-Melee,Swain
+MIDDLE,Yasuo,Yasuo
+MIDDLE,Melee Assassin,Naafiri
+MIDDLE,Melee Assassin,Zed
+MIDDLE,Melee Assassin,Qiyana
+MIDDLE,Melee Assassin,Talon
+MIDDLE,Melee Assassin,Yone
+MIDDLE,Melee Assassin,Irelia
+MIDDLE,Melee Assassin,Katarina
+MIDDLE,Melee Assassin,Akshan
+MIDDLE,Melee Assassin,Kassadin
+MIDDLE,Melee Assassin,Akali
+MIDDLE,Melee Assassin,Diana
+MIDDLE,Melee Assassin,Fizz
+MIDDLE,Melee Assassin,Ekko
+MIDDLE,True Mage,Xerath
+MIDDLE,True Mage,AurelionSol
+MIDDLE,True Mage,Veigar
+MIDDLE,True Mage,Taliyah
+MIDDLE,True Mage,Syndra
+MIDDLE,True Mage,Lux
+MIDDLE,True Mage,Hwei
+MIDDLE,True Mage,Velkoz
+MIDDLE,Ranged Assassin,Ahri
+MIDDLE,Ranged Assassin,Aurora
+MIDDLE,Ranged Assassin,Leblanc
+MIDDLE,Ranged Assassin,Zoe
+MIDDLE,Anti-Assassin,Lissandra
+MIDDLE,Anti-Assassin,Vex
+MIDDLE,Anti-Assassin,TwistedFate
+MIDDLE,Anti-Assassin,Malzahar
+MIDDLE,Battle Mage,Mel
+MIDDLE,Battle Mage,Ryze
+MIDDLE,Battle Mage,Vladimir
+MIDDLE,Battle Mage,Cassiopeia
+MIDDLE,Battle Mage,Viktor
+MIDDLE,Battle Mage,Orianna
+MIDDLE,Battle Mage,Anivia
+MIDDLE,Battle Mage,Azir
+MIDDLE,Anti-Melee,Sylas
+MIDDLE,Anti-Melee,Galio
+JUNGLE,Farming,Zed
+JUNGLE,Farming,Kindred
+JUNGLE,Farming,Jayce
+JUNGLE,Farming,Graves
+JUNGLE,Farming,Karthus
+JUNGLE,Farming,Taliyah
+JUNGLE,Assassin,Rengar
+JUNGLE,Assassin,Nidalee
+JUNGLE,Assassin,Talon
+JUNGLE,Assassin,FiddleSticks
+JUNGLE,Assassin,Shaco
+JUNGLE,Assassin,Elise
+JUNGLE,Assassin,Khazix
+JUNGLE,Assassin,Qiyana
+JUNGLE,Ult-Tank,Sejuani
+JUNGLE,Ult-Tank,Malphite
+JUNGLE,Ult-Tank,Rammus
+JUNGLE,Ult-Tank,Nunu
+JUNGLE,Ult-Tank,Amumu
+JUNGLE,Fighter,LeeSin
+JUNGLE,Fighter,RekSai
+JUNGLE,Fighter,Vi
+JUNGLE,Fighter,Briar
+JUNGLE,Fighter,Warwick
+JUNGLE,Heavy-Fighter,MonkeyKing
+JUNGLE,Heavy-Fighter,Zac
+JUNGLE,Heavy-Fighter,Jax
+JUNGLE,Heavy-Fighter,Volibear
+JUNGLE,Heavy-Fighter,Zaahen
+JUNGLE,Diver,DrMundo
+JUNGLE,Diver,Nocturne
+JUNGLE,Diver,XinZhao
+JUNGLE,Diver,JarvanIV
+JUNGLE,Diver,Diana
+JUNGLE,Diver,Hecarim
+JUNGLE,Slippery,Ivern
+JUNGLE,Slippery,Ekko
+JUNGLE,Slippery,Lillia
+JUNGLE,Slippery,Gwen
+JUNGLE,Slippery,Sylas
+JUNGLE,Slippery,Udyr
+JUNGLE,Team-Assassin,Viego
+JUNGLE,Team-Assassin,MasterYi
+JUNGLE,Team-Assassin,Ambessa
+JUNGLE,Team-Assassin,Kayn
+JUNGLE,Team-Assassin,Naafiri
+JUNGLE,Team-Assassin,Belveth
+TOP,Duelist,Riven
+TOP,Duelist,Fiora
+TOP,Duelist,Ambessa
+TOP,Duelist,Yone
+TOP,Duelist,Irelia
+TOP,Duelist,Yasuo
+TOP,Duelist,Gwen
+TOP,Duelist,Yorick
+TOP,Anti-Ranged Tank,Malphite
+TOP,Anti-Ranged Tank,DrMundo
+TOP,Anti-Ranged Tank,Ornn
+TOP,Anti-Ranged Tank,Sion

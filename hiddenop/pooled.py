@@ -28,6 +28,11 @@ from scipy import optimize, sparse
 from scipy.special import expit
 
 
+def archetype_of(archetypes: dict, champion: str, role: str) -> str:
+    """Archetypes may be per role, keyed (champion, role), with plain champion keys as fallback."""
+    return archetypes.get((champion, role)) or archetypes.get(champion, "Unknown")
+
+
 @dataclass
 class PooledPriors:
     sd_base: float = 1.0          # role x bracket intercepts (weak)
@@ -62,7 +67,7 @@ class PooledModel:
     def strength(self, champion: str, role: str, bracket: str, z: float = 1.645) -> dict:
         """Winrate of the pick in that bracket, with a (default 90%) interval.
         Terms never seen in training sit at their prior mean 0 and add their prior variance."""
-        a = self.archetypes.get(champion, "Unknown")
+        a = archetype_of(self.archetypes, champion, role)
         cols, extra_var = [], 0.0
         for name, (key, sd_attr) in TERMS.items():
             k = key(champion, role, bracket, a)
@@ -81,7 +86,7 @@ class PooledModel:
         """Point winrates for rows with champion, role, bracket (no intervals; fast)."""
         out = np.empty(len(df))
         for i, (c, r, b) in enumerate(zip(df.champion, df.role, df.bracket)):
-            a = self.archetypes.get(c, "Unknown")
+            a = archetype_of(self.archetypes, c, r)
             eta = 0.0
             for name, (key, _) in TERMS.items():
                 j = self.index[name].get(key(c, r, b, a))
@@ -96,7 +101,7 @@ def fit_pooled(df: pd.DataFrame, archetypes: dict[str, str],
     """df needs columns: champion, role, bracket, games, wins (rows may repeat a key,
     e.g. one per patch; games and wins may be fractional after a design-effect deflation)."""
     priors = priors or PooledPriors()
-    keys = list(zip(df.champion, df.role, df.bracket, df.champion.map(lambda c: archetypes.get(c, "Unknown"))))
+    keys = [(c, r, b, archetype_of(archetypes, c, r)) for c, r, b in zip(df.champion, df.role, df.bracket)]
     index: dict[str, dict] = {name: {} for name in TERMS}
     prior_sd: list[float] = []
     rows, cols = [], []

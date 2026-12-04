@@ -39,3 +39,13 @@ def load_archetypes(override_csv: str | Path = "data/archetypes_override.csv") -
         for row in pd.read_csv(p).itertuples():
             arch[row.champion] = row.archetype
     return arch
+
+
+def load_role_classes(csv: str | Path, fallback: dict[str, str]) -> dict:
+    """Per-role classes (columns role, class, champion) keyed (champion, role), plus the
+    fallback champion -> archetype map for picks the class list doesn't cover (off-role picks).
+    Class labels are prefixed with the role, so 'Mage' in support and mid stay separate terms."""
+    out: dict = dict(fallback)
+    for row in pd.read_csv(csv, comment="#").itertuples():
+        out[(row.champion, row.role)] = f"{row.role}:{row._2}"
+    return out
